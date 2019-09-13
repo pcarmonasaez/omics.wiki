@@ -4,3 +4,4 @@ The Cancer Genome Atlas (TCGA): The TCGA consortium makes publicly available mol
 
 
 # Access to the data
+TCGA data is accessible via the [NCI Genomic Data Commons (GDC) data portal,](https://portal.gdc.cancer.gov/)
