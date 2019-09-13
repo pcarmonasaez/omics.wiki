@@ -2,6 +2,15 @@ This tutorial is based on the work of Silva et al. F1000Resarch 2016.
 
 The Cancer Genome Atlas (TCGA): The TCGA consortium makes publicly available molecular and clinical information for more than 30 types of human cancers including exome, single nucleotide polymorphism, DNA methylation, transcriptome (mRNA), microRNA (miRNA) and proteome. 
 
+TCGA data is accessible via the [NCI Genomic Data Commons (GDC) data portal](https://portal.gdc.cancer.gov/)
 
-# Access to the data
-TCGA data is accessible via the [NCI Genomic Data Commons (GDC) data portal,](https://portal.gdc.cancer.gov/)
+TCGA data can be accessed using Bioconductor packages TCGAbiolinks and RTCGAToolbox. 
+Here, we describe how to use TCGAbiolinks & RTCGAToolbox to download clinical and genomics data from TCGA 
+
+# Download data
+
+ownloading data from TCGA data portal. The Bioconductor package TCGAbiolinks8 has three main functions GDCquery, GDCdownload and GDCprepare that should sequentially be used to respectively search, download and load the data as an R object. GDCquery uses GDC API to search the data for a given project and data category and filters the results by samples, sample type, file type and others features if requested by the user. This function returns a object with a summary table with the results found (samples, files and other useful information) and the arguments used in the query. The most important GDCquery arguments are project which receives a GDC project (TCGA-USC, TCGA-LGG, TARGET-AML, etc), data.category which receives a data category (Transcriptome Profiling, Copy Number Variation, DNA methylation, Gene expression, etc), data.type which receives a data type (Gene expression quantification, Isoform Expression Quantification, miRNA Expression Quantification, Copy Number Segment, Masked Copy Number Segment, etc), workflow.type, which receives a GDC workflow type (HTSeq - Counts, HTSeq - FPKM-UQ, HTSeq - FPKM), legacy, which selects to use the legacy database or the harmonized database, file.type, which receives a file type for the searches in the legacy database (hg18.seg, hg19.seg, nocnv_,hg18.seg, nocnv_hg19.seg, rsem.genes.results, rsem.genes.normalized_results, etc) and platform, which receives a the platform for the searches in the legacy database (HumanMethylation27, Genome_Wide_SNP_6, IlluminaHiSeq_RNASeqV2, etc). A complete list of possible entries for arguments can be found in the TCGAbiolinks vignette. Listing 1 shows an example of this function.
+
+After the search step, the user will be able to download the data using the GDCdownload function which can use either the GDC API to download the samples, or the gdc client tools. The downloaded data will be saved in a directory with the project name and a sub-folder with the data.category, for example “TCGA-GBM/DNA_methylation”.
+
+Finally, GDCprepare transforms the downloaded data into a summarizedExperiment object9 or a data frame. If SummarizedExperiment is set to TRUE, TCGAbiolinks will add to the object sub-type information, which was defined by The Cancer Genome Atlas (TCGA) Research Network reports (the full list of papers can be seen in TCGAquery_subtype section in TCGAbiolinks vignette), and clinical information. Listing 1 shows how to use these functions to download DNA methylation and gene expression data from the GDC legacy database and 2 shows how to download copy number variation from harmonized data portal. Other examples, that access the harmonized data can be found in the TCGAbiolinks vignette.
