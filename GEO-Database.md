@@ -7,3 +7,7 @@
 2. Disease name, author or dataset can be used to query the database in the GEO navigation box. The advanced search option allows more detailed query. 
 
 ![](https://user-images.githubusercontent.com/8234013/64926186-f1cc3a80-d7fa-11e9-9ace-f005c8fb973b.png)
+
+3. There are different options to download GEO data. The Dataset full **SOFT file ** is a tab-delimited file that contains dataset information with experimental variables, expression values and gene annotations for the dataset platform. The Series family Soft file contains original submitter supplied records. These records are supplied as plain text or tab-delimited format. The Series family MiNiML file contains the complete original submitter supplied records in XML format.
+
+![](https://user-images.githubusercontent.com/8234013/64926320-6c498a00-d7fc-11e9-8231-4b26d40a9287.png)
